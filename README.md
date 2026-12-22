@@ -15,7 +15,23 @@ Redis (for caching and session storage)
 
 PostgreSQL (as the main database)
 
-## 📦 Installation
+## 📦 Docker deployment
+
+The Compose setup runs PostgreSQL, Redis, the FastAPI website, and the aiogram bot polling worker as separate services.
+
+1. Copy the example environment and set your Telegram bot token and admin ID (as well as a strong database password):
+   ```shell
+   cp env.dist .env
+   ```
+2. Start the services:
+   ```shell
+   docker compose up --build -d
+   ```
+3. Open `http://localhost:8000`. Follow logs with `docker compose logs -f website telegram_bot`.
+
+The site and bot use the internal Compose service names `db` and `redis`. PostgreSQL and Redis data are stored in named volumes.
+
+## 📦 Local installation
 
 Clone the repository:
 
