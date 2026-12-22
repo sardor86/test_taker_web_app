@@ -53,9 +53,9 @@ def load_config(path: Path) -> Settings:
         REDIS_PORT=env.int('REDIS_PORT'),
         BOT_TOKEN=env.str('BOT_TOKEN'),
         BASE_URL=env.str('BASE_URL'),
-        ADMIN_ID=env.str('ADMIN_ID'),
-        VIDEO_ID=env.list('VIDEO_ID'),
-        CHANNELS_ID=env.list('CHANNELS_ID'),
+        ADMIN_ID=env.int('ADMIN_ID'),
+        VIDEO_ID=env.list('VIDEO_ID', []),
+        CHANNELS_ID=env.list('CHANNELS_ID', []),
     )
 
     config.get_db_url()

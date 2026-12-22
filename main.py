@@ -52,7 +52,8 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    await bot.delete_webhook()
+    await app.redis.aclose()
+    await engine.dispose()
 
 
 app = FastAPI(lifespan=lifespan)

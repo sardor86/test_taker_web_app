@@ -15,8 +15,6 @@ dp = Dispatcher()
 
 async def bot_preparation() -> None:
     await set_all_commands(bot)
-    webhook_url = config.get_webhook_url()
-    await bot.set_webhook(webhook_url)
     bot.config = config
 
     include_all_routers(dp)
